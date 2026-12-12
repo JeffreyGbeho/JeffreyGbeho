@@ -1,23 +1,35 @@
 ## Jeffrey Gbeho
 
-Software engineer in Montreal. I build tools I want to use myself, then keep them working for the people who pick them up.
+Software engineer in Montreal. I ship tools that people install, and I keep maintaining them once they do.
 
-### Projects
+### tilo: Windows 11 snap layouts for the Cinnamon desktop
 
-**[tilo](https://github.com/JeffreyGbeho/tilo)** · JavaScript (GJS)
-Windows 11 style snap layouts for the Cinnamon desktop, as a single extension: no daemon, no dependencies, no config files. Ships as a Debian package through a signed apt repository, and is under review for the official Linux Mint extensions catalog.
+[![Dragging a window to the top of the screen, picking a layout, and the window landing in it](https://raw.githubusercontent.com/JeffreyGbeho/tilo/main/assets/demo.gif)](https://github.com/JeffreyGbeho/tilo)
 
-**[leetcode-tracker](https://github.com/JeffreyGbeho/leetcode-tracker)** · JavaScript (Manifest V3)
-Chrome extension that commits accepted LeetCode solutions to a GitHub repository. Published on the [Chrome Web Store](https://chromewebstore.google.com/detail/leetcode-tracker/mojbjmadgddjbhokmpgnceiplpdkaodj) and maintained since 2023, with fixes and features driven by user issues and outside contributors.
+Cinnamon ships with eight hardcoded snap zones and no way to add a ninth. [tilo](https://github.com/JeffreyGbeho/tilo) replaces them with a layout picker, a zone editor and saved window groups.
 
-**[quorum](https://github.com/JeffreyGbeho/quorum)** · Shell, Claude Code plugin
-Multi-agent development inside Claude Code where only one agent writes at a time, and every run declares a file scope that is enforced by a hook rather than by a prompt.
+- Runs inside the desktop's own JavaScript engine (GJS): no daemon, no dependencies, no config files.
+- Installs with `apt install tilo` from a signed apt repository that I build and publish myself.
+- Tested against a live Cinnamon session, not only in isolation.
+- Submitted to the official Linux Mint extensions catalog ([PR #1151](https://github.com/linuxmint/cinnamon-spices-extensions/pull/1151)).
 
-### Open source contributions
+### leetcode-tracker: LeetCode to GitHub, automatically
 
-- **[Pinqo marketplace-app](https://github.com/Pinqo-community/marketplace-app/pulls?q=is%3Apr+author%3AJeffreyGbeho)** · Java, Spring Boot: Maven modulith architecture, GitHub Actions setup, mail and MinIO storage configuration, user accounts.
-- **[linuxmint/cinnamon-spices-extensions](https://github.com/linuxmint/cinnamon-spices-extensions/pull/1151)**: submission of tilo to the official catalog.
+[![GitHub stars](https://img.shields.io/github/stars/JeffreyGbeho/leetcode-tracker?style=flat)](https://github.com/JeffreyGbeho/leetcode-tracker/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/JeffreyGbeho/leetcode-tracker?style=flat)](https://github.com/JeffreyGbeho/leetcode-tracker/forks)
+[![Chrome Web Store rating](https://img.shields.io/chrome-web-store/rating/mojbjmadgddjbhokmpgnceiplpdkaodj)](https://chromewebstore.google.com/detail/leetcode-tracker/mojbjmadgddjbhokmpgnceiplpdkaodj)
+[![CI](https://github.com/JeffreyGbeho/leetcode-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/JeffreyGbeho/leetcode-tracker/actions/workflows/ci.yml)
 
-### Stack
+A Manifest V3 Chrome extension that commits every accepted LeetCode solution to a repository of your choice. [Source](https://github.com/JeffreyGbeho/leetcode-tracker) · [Chrome Web Store](https://chromewebstore.google.com/detail/leetcode-tracker/mojbjmadgddjbhokmpgnceiplpdkaodj)
 
-Java and Spring Boot, TypeScript and JavaScript, plus C, Kotlin and Rust on side projects.
+- In production since 2023, and kept working through LeetCode's interface changes.
+- 25 user-reported issues closed, and pull requests merged from three outside contributors.
+- 20 languages supported, bulk sync of past solutions, problem statements converted to Markdown inside a service worker with no DOM.
+
+### quorum: multi-agent development that stays in scope
+
+[quorum](https://github.com/JeffreyGbeho/quorum) is a Claude Code plugin built on one rule: several agents can think, only one writes. Each run declares the files it may touch, and a hook blocks every write outside that scope, so the limit does not depend on the model following instructions.
+
+### Team work
+
+Nine pull requests merged in [Pinqo marketplace-app](https://github.com/Pinqo-community/marketplace-app/pulls?q=is%3Apr+author%3AJeffreyGbeho+is%3Amerged), a Spring Boot marketplace backend: the move to a Maven modulith architecture, the GitHub Actions pipeline, mail and MinIO storage services, user accounts.
