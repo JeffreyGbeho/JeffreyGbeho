@@ -29,7 +29,3 @@ A Manifest V3 Chrome extension that commits every accepted LeetCode solution to 
 ### quorum: multi-agent development that stays in scope
 
 [quorum](https://github.com/JeffreyGbeho/quorum) is a Claude Code plugin built on one rule: several agents can think, only one writes. Each run declares the files it may touch, and a hook blocks every write outside that scope, so the limit does not depend on the model following instructions.
-
-### Team work
-
-Nine pull requests merged in [Pinqo marketplace-app](https://github.com/Pinqo-community/marketplace-app/pulls?q=is%3Apr+author%3AJeffreyGbeho+is%3Amerged), a Spring Boot marketplace backend: the move to a Maven modulith architecture, the GitHub Actions pipeline, mail and MinIO storage services, user accounts.
